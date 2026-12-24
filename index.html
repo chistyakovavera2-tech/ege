@@ -1,0 +1,1850 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Тренажёр ЕГЭ по английскому языку</title>
+
+<style>
+:root {
+  --primary: #3156b7;
+  --primary-dark: #243f89;
+  --accent: #e8edff;
+  --background: #f3f6fc;
+  --surface: #ffffff;
+  --text: #202b42;
+  --muted: #61708c;
+  --border: #d9e1ef;
+  --success: #167449;
+  --success-bg: #e8f7ef;
+  --error: #aa3030;
+  --error-bg: #fff0f0;
+  --warning-bg: #fff8e5;
+  --shadow: 0 8px 28px rgba(36, 57, 100, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+
+header {
+  background: linear-gradient(120deg, #243f89, #5276d1);
+  color: white;
+  padding: 32px 20px;
+}
+
+.header-inner,
+main {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+header p {
+  max-width: 850px;
+  margin: 0;
+  color: #edf2ff;
+}
+
+main {
+  padding: 22px 16px 50px;
+}
+
+.notice,
+.progress-panel,
+.slide,
+.result-panel {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.notice {
+  padding: 17px 20px;
+  margin-bottom: 16px;
+  border-left: 5px solid #e2ad36;
+}
+
+.progress-panel {
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e8edf7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.slide {
+  padding: clamp(18px, 4vw, 32px);
+  margin-bottom: 20px;
+}
+
+.slide[hidden],
+.result-panel[hidden] {
+  display: none;
+}
+
+.slide-label {
+  color: var(--primary);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.83rem;
+  letter-spacing: 0.07em;
+}
+
+h2 {
+  margin: 5px 0 12px;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-top: 0;
+}
+
+.task-description {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.heading-bank {
+  background: #f6f8ff;
+  border: 1px solid #dce4ff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.heading-bank ol {
+  columns: 2;
+  column-gap: 36px;
+  padding-left: 25px;
+  margin-bottom: 0;
+}
+
+.heading-bank li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+
+.question {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+  background: #fff;
+}
+
+.question.correct {
+  border-color: #a6d7bc;
+  background: #fbfffc;
+}
+
+.question.incorrect {
+  border-color: #edb8b8;
+  background: #fffdfd;
+}
+
+.question-title {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 11px;
+}
+
+.question-number {
+  flex: 0 0 auto;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.question-text {
+  padding-top: 3px;
+}
+
+.answer-label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.92rem;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+select {
+  width: min(100%, 560px);
+  padding: 10px 12px;
+  border: 1px solid #aebbd0;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="text"]:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid #b6c8ff;
+  outline-offset: 2px;
+}
+
+input:disabled,
+select:disabled {
+  color: #33415b;
+  background: #edf1f7;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #dce3ef;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.option input {
+  margin-top: 5px;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.feedback.good {
+  background: var(--success-bg);
+  color: #115b38;
+}
+
+.feedback.bad {
+  background: var(--error-bg);
+  color: #862626;
+}
+
+.feedback p {
+  margin: 4px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.secondary-button {
+  background: #e9eef9;
+  color: var(--primary-dark);
+}
+
+button:disabled {
+  background: #d8deea;
+  color: #68758a;
+  cursor: not-allowed;
+}
+
+.message {
+  font-weight: bold;
+  color: var(--error);
+  min-height: 1.5em;
+  margin-top: 10px;
+}
+
+.score-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #edf3ff;
+  font-weight: bold;
+}
+
+.result-panel {
+  padding: clamp(18px, 4vw, 32px);
+}
+
+.result-summary {
+  background: #edf3ff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+
+.result-list {
+  padding-left: 22px;
+}
+
+.review-card {
+  border-left: 4px solid var(--primary);
+  background: #f8faff;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0;
+  padding: 12px 16px;
+}
+
+.review-card h4 {
+  margin: 0 0 5px;
+}
+
+.review-card p {
+  margin: 4px 0;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding-top: 22px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .heading-bank ol {
+    columns: 1;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .slide,
+  .result-panel {
+    border-radius: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>ЕГЭ по английскому языку</h1>
+    <p>
+      Интерактивный тренажёр по чтению, грамматике, словообразованию
+      и лексической сочетаемости
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <div class="notice">
+    <strong>Как работать:</strong> выполните 4 задания по 15 вопросов.
+    После проверки изменить ответы нельзя. В конце вы увидите результаты
+    и индивидуальный список тем для повторения.
+    <br>
+    <span class="small">
+      Это тренировочная адаптация: количество вопросов отличается
+      от отдельных заданий официального экзамена.
+    </span>
+  </div>
+
+  <div class="progress-panel">
+    <div class="progress-top">
+      <strong id="progress-text">Проверено заданий: 0 из 4</strong>
+      <span id="score-progress">Набрано баллов: 0</span>
+    </div>
+    <div
+      class="progress-bar"
+      role="progressbar"
+      aria-label="Прогресс выполнения"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      id="progress-bar"
+    >
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="slides-container"></div>
+
+  <section class="result-panel" id="results" hidden>
+    <span class="slide-label">Финальный экран</span>
+    <h2>Ваши результаты</h2>
+    <div id="results-content"></div>
+
+    <div class="actions">
+      <button class="secondary-button" id="back-to-last" type="button">
+        Вернуться к заданиям
+      </button>
+      <button class="primary-button" id="restart" type="button">
+        Начать заново
+      </button>
+    </div>
+    <p class="small">
+      При повторном запуске все текущие ответы и результаты будут удалены.
+    </p>
+  </section>
+
+  <footer>
+    Тренажёр работает локально в браузере и не отправляет ответы в интернет.
+    При обновлении страницы текущие результаты сбрасываются.
+  </footer>
+
+</main>
+
+<script>
+"use strict";
+
+/*
+  Каждая тема содержит краткий материал для повторения.
+  Тема попадает в итоговый список, если ученик допустил
+  хотя бы одну ошибку в связанном с ней вопросе.
+*/
+
+const reviewTopics = {
+  pets: {
+    title: "Домашние животные",
+    material:
+      "keep a pet — держать питомца; take care of an animal — заботиться о животном; " +
+      "a loyal companion — верный спутник; relieve stress — снимать стресс."
+  },
+
+  wildlife: {
+    title: "Дикая природа и защита животных",
+    material:
+      "natural habitat — естественная среда обитания; endangered species — исчезающий вид; " +
+      "protect wildlife — защищать дикую природу; predator — хищник; prey — добыча."
+  },
+
+  environment: {
+    title: "Экология и переработка отходов",
+    material:
+      "recycle waste — перерабатывать отходы; reuse containers — повторно использовать " +
+      "контейнеры; landfill — полигон отходов; natural resources — природные ресурсы."
+  },
+
+  career: {
+    title: "Образование и карьера",
+    material:
+      "graduate from university — окончить университет; apply for a job — подавать " +
+      "заявление на работу; internship — стажировка; work experience — опыт работы; " +
+      "employer / employee — работодатель / работник."
+  },
+
+  travel: {
+    title: "Путешествия и туризм",
+    material:
+      "tourist destination — туристическое направление; book accommodation — " +
+      "бронировать жильё; breathtaking view — захватывающий вид; equipment rental — " +
+      "прокат снаряжения; go trekking — ходить в поход."
+  },
+
+  shopping: {
+    title: "Покупки и личные финансы",
+    material:
+      "make a purchase — совершить покупку; compare prices — сравнивать цены; " +
+      "bargain — выгодная покупка; impulse buyer — покупатель, действующий " +
+      "под влиянием импульса; be in debt — быть в долгу."
+  },
+
+  volunteering: {
+    title: "Волонтёрство и помощь обществу",
+    material:
+      "take part in a volunteer project — участвовать в волонтёрском проекте; " +
+      "support the local community — поддерживать местное сообщество; " +
+      "raise money for charity — собирать деньги на благотворительность; " +
+      "make a difference — изменить ситуацию к лучшему."
+  },
+
+  technology: {
+    title: "Технологии и информационная безопасность",
+    material:
+      "privacy — конфиденциальность; data leak — утечка данных; reliable source — " +
+      "надёжный источник; misinformation — недостоверная информация."
+  },
+
+  culture: {
+    title: "Книги и творческая деятельность",
+    material:
+      "main character — главный персонаж; plot — сюжет; draft — черновик; " +
+      "read for pleasure — читать для удовольствия; creativity — творческие способности."
+  },
+
+  reading: {
+    title: "Чтение: основная мысль и выбор заголовка",
+    material:
+      "Определяйте основную мысль всего текста, а не выбирайте заголовок только " +
+      "по одному совпадающему слову. Проверяйте, что заголовок подходит по смыслу."
+  },
+
+  ordinal: {
+    title: "Порядковые числительные",
+    material:
+      "one → first; two → second; three → third; four → fourth. " +
+      "Пример: the first day."
+  },
+
+  comparison: {
+    title: "Степени сравнения",
+    material:
+      "good → better → best; bad → worse → worst; many / much → more → most. " +
+      "После than обычно нужна сравнительная степень."
+  },
+
+  plurals: {
+    title: "Множественное число существительных",
+    material:
+      "woman → women; man → men; child → children; mouse → mice."
+  },
+
+  pronouns: {
+    title: "Местоимения",
+    material:
+      "they → them → their → theirs; we → us → our → ours. " +
+      "Перед существительным употребляется притяжательная форма: their project."
+  },
+
+  tenses: {
+    title: "Времена глагола",
+    material:
+      "Present Simple: She works; Past Simple: They visited; " +
+      "Present Perfect: She has finished; Past Perfect: They had read; " +
+      "Future Simple: They will release."
+  },
+
+  irregular: {
+    title: "Неправильные глаголы",
+    material:
+      "think — thought — thought; write — wrote — written; " +
+      "read — read — read; go — went — gone."
+  },
+
+  passive: {
+    title: "Страдательный залог",
+    material:
+      "Форма be + причастие прошедшего времени: is protected, was presented, " +
+      "were invited. Время определяется по контексту."
+  },
+
+  verbforms: {
+    title: "Герундий и другие формы глагола",
+    material:
+      "enjoy doing — получать удовольствие от действия; " +
+      "be worth doing — стоить того, чтобы сделать; " +
+      "look forward to doing — ждать действия с нетерпением."
+  },
+
+  conditionals: {
+    title: "Условные предложения",
+    material:
+      "Second Conditional: If + Past Simple, would + начальная форма глагола. " +
+      "Пример: If people recycled more, they would reduce waste."
+  },
+
+  wordformation: {
+    title: "Словообразование: выбор части речи",
+    material:
+      "Перед существительным часто требуется прилагательное; после притяжательного " +
+      "местоимения — существительное; глагол может определяться наречием. " +
+      "Проверяйте смысл, орфографию и грамматическое окружение."
+  },
+
+  nouns: {
+    title: "Словообразование: существительные",
+    material:
+      "aware → awareness; develop → development; creative → creativity; " +
+      "communicate → communication; lazy → laziness; vary → variety."
+  },
+
+  adjectives: {
+    title: "Словообразование: прилагательные",
+    material:
+      "vary → various; attract → attractive; will → willing. " +
+      "Прилагательное может стоять перед существительным или после глагола-связки."
+  },
+
+  adverbs: {
+    title: "Словообразование: наречия",
+    material:
+      "easy → easily; definite → definitely. Обратите внимание на изменение " +
+      "написания при добавлении суффикса."
+  },
+
+  professions: {
+    title: "Словообразование: названия профессий",
+    material:
+      "illustrate → illustrator; produce → producer. " +
+      "Суффиксы -er и -or могут обозначать человека по роду деятельности."
+  },
+
+  prefixes: {
+    title: "Словообразование: приставки",
+    material:
+      "re- часто обозначает повторение: print → reprint, use → reuse. " +
+      "Отрицательные приставки: possible → impossible; happy → unhappy."
+  },
+
+  prepositions: {
+    title: "Управление и предлоги",
+    material:
+      "wait for; be worried about; approve of; consist of; " +
+      "be impressed by; look at; talk to."
+  },
+
+  phrasal: {
+    title: "Фразовые глаголы",
+    material:
+      "take up — начать заниматься; give up — бросить; find out — выяснить; " +
+      "look up to — уважать; let somebody down — подвести."
+  },
+
+  confused: {
+    title: "Слова, которые легко перепутать",
+    material:
+      "say something / tell somebody something; look at / see / watch; " +
+      "wear / put on; make a decision / do the talking; " +
+      "confident — уверенный / competent — компетентный."
+  },
+
+  collocations: {
+    title: "Устойчивые сочетания",
+    material:
+      "keep somebody company — составлять компанию; make a decision — принимать " +
+      "решение; do the talking — говорить; fears are confirmed — опасения подтверждаются."
+  },
+
+  linking: {
+    title: "Логические связки",
+    material:
+      "however — однако; moreover — более того; therefore — следовательно; " +
+      "although — хотя. Выбирайте связку по смыслу."
+  }
+};
+
+/* ЗАДАНИЕ 1: 15 текстов и 17 заголовков */
+
+const headings = [
+  "Learning through an internship",
+  "A friend that helps people relax",
+  "Protecting animals in their natural homes",
+  "A way to reduce waste",
+  "Preparing for a mountain trip",
+  "Thinking before buying",
+  "Helping the local community",
+  "Protecting information online",
+  "A book before publication",
+  "Travelling without leaving home",
+  "Choosing a career at a special event",
+  "A new use for old containers",
+  "An animal that lives in a group",
+  "Enjoying a hobby with others",
+  "Comparing prices while travelling",
+  "The history of space exploration",
+  "Making food at home"
+];
+
+const readingQuestions = [
+  {
+    text:
+      "During her summer placement at a technology company, Anna worked with " +
+      "experienced employees. She developed useful skills and discovered what " +
+      "working in an office was really like.",
+    answer: 1,
+    topics: ["reading", "career"],
+    explanation:
+      "The text describes an internship as a way to gain skills and experience."
+  },
+  {
+    text:
+      "After a difficult day, Ben enjoys spending time with his dog. " +
+      "The animal is always happy to see him, and their walks help him " +
+      "feel calmer.",
+    answer: 2,
+    topics: ["reading", "pets"],
+    explanation:
+      "The dog is a companion that helps Ben relax."
+  },
+  {
+    text:
+      "Some organisations create nature reserves where endangered animals " +
+      "can live safely. Protecting these areas allows species to remain " +
+      "in their natural habitats.",
+    answer: 3,
+    topics: ["reading", "wildlife"],
+    explanation:
+      "The focus is on protecting animals in their natural habitats."
+  },
+  {
+    text:
+      "Our school has placed special bins in every classroom. Students put " +
+      "paper, plastic and metal in different containers so that these materials " +
+      "can be processed and used again.",
+    answer: 4,
+    topics: ["reading", "environment"],
+    explanation:
+      "The school separates materials for recycling and reduces waste."
+  },
+  {
+    text:
+      "Before setting off on a hike, check the weather forecast and choose " +
+      "suitable boots. You should also pack enough water and make sure " +
+      "your equipment is in good condition.",
+    answer: 5,
+    topics: ["reading", "travel"],
+    explanation:
+      "The text gives advice on preparing for a mountain hike."
+  },
+  {
+    text:
+      "Maria used to buy things immediately when she saw a discount. " +
+      "Now she waits a day and asks herself whether she really needs " +
+      "the item before spending money.",
+    answer: 6,
+    topics: ["reading", "shopping"],
+    explanation:
+      "Maria has learned to think carefully before making a purchase."
+  },
+  {
+    text:
+      "Every Saturday, a group of volunteers visits elderly residents " +
+      "in their neighbourhood. They help with shopping, offer company " +
+      "and organise small local events.",
+    answer: 7,
+    topics: ["reading", "volunteering"],
+    explanation:
+      "The volunteers support people in their local community."
+  },
+  {
+    text:
+      "Use a different password for each account and avoid sharing " +
+      "personal details on public websites. These simple steps can help " +
+      "keep your private information safer.",
+    answer: 8,
+    topics: ["reading", "technology"],
+    explanation:
+      "The advice concerns online privacy and information protection."
+  },
+  {
+    text:
+      "The author has finished the first version of her novel. " +
+      "She is now checking the plot and changing several scenes " +
+      "before sending the manuscript to a publisher.",
+    answer: 9,
+    topics: ["reading", "culture"],
+    explanation:
+      "The text describes work on a book before it is published."
+  },
+  {
+    text:
+      "Virtual museum tours let people explore galleries in other countries " +
+      "from their computers. Visitors can examine paintings and learn about " +
+      "the collections without buying a plane ticket.",
+    answer: 10,
+    topics: ["reading", "technology", "travel"],
+    explanation:
+      "The text describes exploring distant places virtually."
+  },
+  {
+    text:
+      "At the university career fair, students spoke to employers from " +
+      "different fields. They asked about job requirements and found out " +
+      "which skills they needed for future work.",
+    answer: 11,
+    topics: ["reading", "career"],
+    explanation:
+      "The event helps students learn about careers and employers."
+  },
+  {
+    text:
+      "Instead of throwing empty glass jars away, Leo washes them and " +
+      "uses them to store rice, pencils and small tools. This gives " +
+      "the containers a second life.",
+    answer: 12,
+    topics: ["reading", "environment"],
+    explanation:
+      "Old containers are reused for a different purpose."
+  },
+  {
+    text:
+      "Reindeer often move together in herds. Living in a group can " +
+      "help them find food and notice predators more quickly.",
+    answer: 13,
+    topics: ["reading", "wildlife"],
+    explanation:
+      "The passage explains that reindeer live and move in groups."
+  },
+  {
+    text:
+      "A local photography club meets every Thursday. Its members share " +
+      "their pictures, discuss new techniques and sometimes visit " +
+      "interesting places together.",
+    answer: 14,
+    topics: ["reading", "culture"],
+    explanation:
+      "People enjoy the same hobby together in a club."
+  },
+  {
+    text:
+      "Before booking a hotel, Julia checks several websites. She compares " +
+      "the cost of rooms and transport, which helps her keep the whole " +
+      "holiday within her budget.",
+    answer: 15,
+    topics: ["reading", "travel", "shopping"],
+    explanation:
+      "Julia compares travel costs before booking her holiday."
+  }
+];
+
+/* ЗАДАНИЕ 2: грамматические формы */
+
+const grammarQuestions = [
+  {
+    text:
+      "This was the ______ time I had visited a nature reserve. (ONE)",
+    answer: "first",
+    topics: ["ordinal"],
+    explanation:
+      "После the требуется порядковое числительное: one → first."
+  },
+  {
+    text:
+      "It was the ______ view we had ever seen. (GOOD)",
+    answer: "best",
+    topics: ["comparison"],
+    explanation:
+      "Превосходная степень: good → better → best."
+  },
+  {
+    text:
+      "There are three ______ working on the project. (WOMAN)",
+    answer: "women",
+    topics: ["plurals"],
+    explanation:
+      "Множественное число: woman → women."
+  },
+  {
+    text:
+      "The ______ were excited about visiting the science museum. (CHILD)",
+    answer: "children",
+    topics: ["plurals"],
+    explanation:
+      "Множественное число: child → children."
+  },
+  {
+    text:
+      "The students prepared ______ questions before the interview. (THEY)",
+    answer: "their",
+    topics: ["pronouns"],
+    explanation:
+      "Перед существительным questions нужна притяжательная форма their."
+  },
+  {
+    text:
+      "At first, I ______ that the task was too difficult. (THINK)",
+    answer: "thought",
+    topics: ["tenses", "irregular"],
+    explanation:
+      "Для завершённого действия в прошлом: think → thought."
+  },
+  {
+    text:
+      "Julia ______ just ______ her application for the internship. (FINISH)",
+    answer: "has finished",
+    accepted: ["has just finished"],
+    topics: ["tenses"],
+    explanation:
+      "Present Perfect: has + finished. В полное предложение входит just: " +
+      "Julia has just finished her application."
+  },
+  {
+    text:
+      "The new wildlife centre ______ in 2023. (OPEN)",
+    answer: "was opened",
+    topics: ["passive", "tenses"],
+    explanation:
+      "Центр был открыт: Past Simple Passive — was opened."
+  },
+  {
+    text:
+      "The national park ______ by thousands of tourists every year. (VISIT)",
+    answer: "is visited",
+    topics: ["passive", "tenses"],
+    explanation:
+      "Регулярное действие в страдательном залоге: is visited."
+  },
+  {
+    text:
+      "The students had read the books before the lecture ______. (BEGIN)",
+    answer: "began",
+    topics: ["tenses", "irregular"],
+    explanation:
+      "Лекция началась в прошлом: begin → began."
+  },
+  {
+    text:
+      "The guide enjoys ______ visitors about the local wildlife. (TELL)",
+    answer: "telling",
+    topics: ["verbforms"],
+    explanation:
+      "После enjoy употребляется форма на -ing: enjoys telling."
+  },
+  {
+    text:
+      "This museum is worth ______ if you are interested in art. (VISIT)",
+    answer: "visiting",
+    topics: ["verbforms"],
+    explanation:
+      "Конструкция: be worth doing."
+  },
+  {
+    text:
+      "If people recycled more, they ______ less waste. (PRODUCE)",
+    answer: "would produce",
+    topics: ["conditionals"],
+    explanation:
+      "Second Conditional: if + Past Simple, would + инфинитив."
+  },
+  {
+    text:
+      "According to the announcement, the company ______ the update next week. (RELEASE)",
+    answer: "will release",
+    topics: ["tenses"],
+    explanation:
+      "Будущее действие: will + начальная форма глагола."
+  },
+  {
+    text:
+      "Emma ______ to work by car. She usually cycles. (NOT / GO)",
+    answer: "does not go",
+    accepted: ["doesn't go", "doesnt go"],
+    topics: ["tenses"],
+    explanation:
+      "Отрицание в Present Simple: does not + начальная форма глагола."
+  }
+];
+
+/* ЗАДАНИЕ 3: словообразование */
+
+const wordFormationQuestions = [
+  {
+    text:
+      "The course covers ______ subjects, including history and literature. (VARY)",
+    answer: "various",
+    topics: ["wordformation", "adjectives"],
+    explanation:
+      "Перед существительным subjects нужно прилагательное various."
+  },
+  {
+    text:
+      "The campaign raises public ______ of environmental problems. (AWARE)",
+    answer: "awareness",
+    topics: ["wordformation", "nouns", "environment"],
+    explanation:
+      "После public нужно существительное awareness."
+  },
+  {
+    text:
+      "The company supports the ______ of young employees. (DEVELOP)",
+    answer: "development",
+    topics: ["wordformation", "nouns", "career"],
+    explanation:
+      "После the требуется существительное development."
+  },
+  {
+    text:
+      "Art lessons can help children develop their ______. (CREATIVE)",
+    answer: "creativity",
+    topics: ["wordformation", "nouns", "culture"],
+    explanation:
+      "После their требуется существительное creativity."
+  },
+  {
+    text:
+      "Good ______ skills are important when you work in a team. (COMMUNICATE)",
+    answer: "communication",
+    topics: ["wordformation", "nouns", "career"],
+    explanation:
+      "Устойчивое сочетание: communication skills."
+  },
+  {
+    text:
+      "The town is popular because of its ______ old streets. (ATTRACT)",
+    answer: "attractive",
+    topics: ["wordformation", "adjectives", "travel"],
+    explanation:
+      "Перед существительным streets требуется прилагательное attractive."
+  },
+  {
+    text:
+      "The museum offers a wide ______ of activities for families. (VARY)",
+    answer: "variety",
+    topics: ["wordformation", "nouns"],
+    explanation:
+      "Устойчивое сочетание: a wide variety of."
+  },
+  {
+    text:
+      "The children's book was illustrated by a talented ______. (ILLUSTRATE)",
+    answer: "illustrator",
+    topics: ["wordformation", "professions", "culture"],
+    explanation:
+      "Нужно название профессии: illustrator."
+  },
+  {
+    text:
+      "The film ______ worked with an international team. (PRODUCE)",
+    answer: "producer",
+    topics: ["wordformation", "professions"],
+    explanation:
+      "Нужно название профессии: producer."
+  },
+  {
+    text:
+      "You can ______ find information about the reserve online. (EASY)",
+    answer: "easily",
+    topics: ["wordformation", "adverbs"],
+    explanation:
+      "Глагол find определяется наречием easily: easy → easily."
+  },
+  {
+    text:
+      "I will ______ recommend this book to my friends. (DEFINITE)",
+    answer: "definitely",
+    topics: ["wordformation", "adverbs"],
+    explanation:
+      "Требуется наречие definitely. Обратите внимание на написание."
+  },
+  {
+    text:
+      "The publishers decided to ______ the popular novel. (PRINT)",
+    answer: "reprint",
+    topics: ["wordformation", "prefixes", "culture"],
+    explanation:
+      "По смыслу речь о повторном издании: reprint."
+  },
+  {
+    text:
+      "The volunteers were ______ to help the local community. (WILL)",
+    answer: "willing",
+    topics: ["wordformation", "adjectives", "volunteering"],
+    explanation:
+      "Конструкция be willing to do something — быть готовым что-либо сделать."
+  },
+  {
+    text:
+      "The chef cooked the fish to ______. (PERFECT)",
+    answer: "perfection",
+    topics: ["wordformation", "nouns"],
+    explanation:
+      "Устойчивое сочетание: to perfection."
+  },
+  {
+    text:
+      "His ______ prevented him from finishing the project on time. (LAZY)",
+    answer: "laziness",
+    topics: ["wordformation", "nouns"],
+    explanation:
+      "Подлежащим является существительное laziness: lazy → laziness."
+  }
+];
+
+/* ЗАДАНИЕ 4: выбор из четырёх вариантов */
+
+const multipleChoiceQuestions = [
+  {
+    text:
+      "Nina decided to ______ photography as a new hobby.",
+    options: ["take up", "give up", "look up", "turn down"],
+    answer: "take up",
+    topics: ["phrasal", "culture"],
+    explanation:
+      "Take up a hobby — начать заниматься хобби."
+  },
+  {
+    text:
+      "We need to ______ more about the internship before applying.",
+    options: ["find out", "give away", "look after", "put off"],
+    answer: "find out",
+    topics: ["phrasal", "career"],
+    explanation:
+      "Find out — выяснить, узнать."
+  },
+  {
+    text:
+      "The children ______ their teacher because she always treats people fairly.",
+    options: ["look up to", "look out for", "look down on", "look away from"],
+    answer: "look up to",
+    topics: ["phrasal"],
+    explanation:
+      "Look up to somebody — уважать кого-либо, брать с кого-либо пример."
+  },
+  {
+    text:
+      "I promised to help with the event, so I don't want to ______ my team.",
+    options: ["let down", "take after", "turn into", "bring up"],
+    answer: "let down",
+    topics: ["phrasal"],
+    explanation:
+      "Let somebody down — подвести кого-либо."
+  },
+  {
+    text:
+      "Could you ______ me what time the lecture starts?",
+    options: ["tell", "say", "speak", "talk"],
+    answer: "tell",
+    topics: ["confused"],
+    explanation:
+      "Tell somebody something: tell me what time the lecture starts."
+  },
+  {
+    text:
+      "Please ______ at the picture and describe what you can see.",
+    options: ["look", "watch", "see", "notice"],
+    answer: "look",
+    topics: ["confused", "prepositions"],
+    explanation:
+      "Look at — смотреть на. Предлог at уже дан в предложении."
+  },
+  {
+    text:
+      "Maggie usually ______ a uniform at work.",
+    options: ["wears", "puts", "dresses", "carries on"],
+    answer: "wears",
+    topics: ["confused"],
+    explanation:
+      "Wear a uniform — носить форму. Put on обозначает действие «надеть»."
+  },
+  {
+    text:
+      "It was difficult to ______ a decision without more information.",
+    options: ["make", "do", "take up", "produce"],
+    answer: "make",
+    topics: ["confused", "collocations"],
+    explanation:
+      "Устойчивое сочетание: make a decision."
+  },
+  {
+    text:
+      "The students are waiting ______ a response from the employer.",
+    options: ["for", "of", "with", "by"],
+    answer: "for",
+    topics: ["prepositions", "career"],
+    explanation:
+      "Wait for something — ждать чего-либо."
+  },
+  {
+    text:
+      "Not everyone approves ______ keeping wild animals as pets.",
+    options: ["of", "for", "at", "on"],
+    answer: "of",
+    topics: ["prepositions", "wildlife"],
+    explanation:
+      "Approve of something — одобрять что-либо."
+  },
+  {
+    text:
+      "The volunteer group consists ______ students and local residents.",
+    options: ["of", "from", "by", "with"],
+    answer: "of",
+    topics: ["prepositions", "volunteering"],
+    explanation:
+      "Consist of — состоять из."
+  },
+  {
+    text:
+      "I was really impressed ______ the beautiful landscape.",
+    options: ["by", "for", "of", "to"],
+    answer: "by",
+    topics: ["prepositions", "travel"],
+    explanation:
+      "Be impressed by something — быть впечатлённым чем-либо."
+  },
+  {
+    text:
+      "I stayed with my grandmother to keep her ______.",
+    options: ["company", "business", "community", "society"],
+    answer: "company",
+    topics: ["collocations", "pets"],
+    explanation:
+      "Keep somebody company — составить кому-либо компанию."
+  },
+  {
+    text:
+      "The journey was expensive. ______, the experience was worth the money.",
+    options: ["However", "Moreover", "Therefore", "For example"],
+    answer: "However",
+    topics: ["linking", "travel"],
+    explanation:
+      "However выражает противопоставление: поездка была дорогой, однако стоила того."
+  },
+  {
+    text:
+      "She felt ______ that she had prepared well for the interview.",
+    options: ["confident", "competent", "convenient", "curious"],
+    answer: "confident",
+    topics: ["confused", "career"],
+    explanation:
+      "Confident that... — уверенная в том, что... Competent означает «компетентный»."
+  }
+];
+
+const tasks = [
+  {
+    id: "reading",
+    title: "Подберите заголовки к текстам",
+    type: "heading",
+    description:
+      "Прочитайте 15 коротких текстов. Выберите для каждого подходящий заголовок " +
+      "из списка 1–17. Каждый заголовок можно использовать только один раз. " +
+      "Два заголовка лишние.",
+    questions: readingQuestions
+  },
+  {
+    id: "grammar",
+    title: "Образуйте грамматическую форму слова",
+    type: "text",
+    description:
+      "Преобразуйте слово или слова в скобках так, чтобы они грамматически " +
+      "соответствовали содержанию предложения. Запишите ответ по-английски. " +
+      "Если форма состоит из нескольких слов, запишите её полностью.",
+    questions: grammarQuestions
+  },
+  {
+    id: "wordformation",
+    title: "Образуйте однокоренное слово",
+    type: "text",
+    description:
+      "Образуйте от слова в скобках однокоренное слово, которое грамматически " +
+      "и лексически соответствует содержанию предложения.",
+    questions: wordFormationQuestions
+  },
+  {
+    id: "vocabulary",
+    title: "Выберите подходящее слово или выражение",
+    type: "choice",
+    description:
+      "Прочитайте предложения и выберите один правильный вариант из четырёх. " +
+      "Обратите внимание на фразовые глаголы, сочетаемость, предлоги " +
+      "и различия между близкими по значению словами.",
+    questions: multipleChoiceQuestions
+  }
+];
+
+const state = tasks.map(() => ({
+  submitted: false,
+  score: 0,
+  answers: [],
+  correct: []
+}));
+
+let currentSlide = 0;
+
+const slidesContainer = document.getElementById("slides-container");
+const resultsPanel = document.getElementById("results");
+const resultsContent = document.getElementById("results-content");
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function normalize(value) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, " ");
+}
+
+function makeHeadingBank() {
+  const bank = element("div", "heading-bank");
+  bank.appendChild(element("strong", "", "Заголовки:"));
+
+  const list = document.createElement("ol");
+  headings.forEach(heading => {
+    list.appendChild(element("li", "", heading));
+  });
+
+  bank.appendChild(list);
+  return bank;
+}
+
+function makeQuestion(task, taskIndex, question, questionIndex) {
+  const box = element("div", "question");
+  box.id = `question-${taskIndex}-${questionIndex}`;
+
+  const title = element("div", "question-title");
+  title.appendChild(
+    element("span", "question-number", String(questionIndex + 1))
+  );
+  title.appendChild(
+    element("div", "question-text", question.text)
+  );
+
+  box.appendChild(title);
+
+  const inputId = `answer-${taskIndex}-${questionIndex}`;
+
+  if (task.type === "heading") {
+    const label = element("label", "answer-label", "Выберите заголовок:");
+    label.htmlFor = inputId;
+    box.appendChild(label);
+
+    const select = document.createElement("select");
+    select.id = inputId;
+
+    const empty = document.createElement("option");
+    empty.value = "";
+    empty.textContent = "— Выберите заголовок —";
+    select.appendChild(empty);
+
+    headings.forEach((heading, index) => {
+      const option = document.createElement("option");
+      option.value = String(index + 1);
+      option.textContent = `${index + 1}. ${heading}`;
+      select.appendChild(option);
+    });
+
+    box.appendChild(select);
+
+  } else if (task.type === "text") {
+    const label = element("label", "answer-label", "Ваш ответ:");
+    label.htmlFor = inputId;
+    box.appendChild(label);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = inputId;
+    input.placeholder = "Введите ответ";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    box.appendChild(input);
+
+  } else {
+    const optionsContainer = element("div", "options");
+
+    question.options.forEach((optionText, optionIndex) => {
+      const label = element("label", "option");
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = inputId;
+      radio.value = optionText;
+      radio.setAttribute(
+        "aria-label",
+        `Вопрос ${questionIndex + 1}, вариант ${optionIndex + 1}: ${optionText}`
+      );
+
+      label.appendChild(radio);
+      label.appendChild(
+        element("span", "", `${optionIndex + 1}. ${optionText}`)
+      );
+      optionsContainer.appendChild(label);
+    });
+
+    box.appendChild(optionsContainer);
+  }
+
+  const feedback = element("div", "feedback");
+  feedback.id = `feedback-${taskIndex}-${questionIndex}`;
+  feedback.hidden = true;
+  feedback.setAttribute("aria-live", "polite");
+  box.appendChild(feedback);
+
+  return box;
+}
+
+function buildSlides() {
+  tasks.forEach((task, taskIndex) => {
+    const slide = element("section", "slide");
+    slide.id = `slide-${taskIndex}`;
+    slide.hidden = taskIndex !== 0;
+
+    slide.appendChild(
+      element("div", "slide-label", `Задание ${taskIndex + 1} из 4`)
+    );
+    slide.appendChild(element("h2", "", task.title));
+    slide.appendChild(
+      element("p", "task-description", task.description)
+    );
+
+    if (task.type === "heading") {
+      slide.appendChild(makeHeadingBank());
+    }
+
+    task.questions.forEach((question, questionIndex) => {
+      slide.appendChild(
+        makeQuestion(task, taskIndex, question, questionIndex)
+      );
+    });
+
+    const message = element("div", "message");
+    message.id = `message-${taskIndex}`;
+    message.setAttribute("aria-live", "polite");
+    slide.appendChild(message);
+
+    const scoreBox = element("div", "score-box");
+    scoreBox.id = `score-${taskIndex}`;
+    scoreBox.hidden = true;
+    scoreBox.setAttribute("aria-live", "polite");
+    slide.appendChild(scoreBox);
+
+    const actions = element("div", "actions");
+
+    if (taskIndex > 0) {
+      const previous = element(
+        "button",
+        "secondary-button",
+        "← Предыдущее задание"
+      );
+      previous.type = "button";
+      previous.addEventListener("click", () => showSlide(taskIndex - 1));
+      actions.appendChild(previous);
+    }
+
+    const submit = element(
+      "button",
+      "primary-button",
+      "Проверить задание"
+    );
+    submit.type = "button";
+    submit.id = `submit-${taskIndex}`;
+    submit.addEventListener("click", () => submitTask(taskIndex));
+    actions.appendChild(submit);
+
+    const next = element(
+      "button",
+      "secondary-button",
+      taskIndex === tasks.length - 1
+        ? "Показать результаты →"
+        : "Следующее задание →"
+    );
+    next.type = "button";
+    next.id = `next-${taskIndex}`;
+    next.disabled = true;
+
+    next.addEventListener("click", () => {
+      if (taskIndex === tasks.length - 1) {
+        showResults();
+      } else {
+        showSlide(taskIndex + 1);
+      }
+    });
+
+    actions.appendChild(next);
+    slide.appendChild(actions);
+
+    slidesContainer.appendChild(slide);
+  });
+}
+
+function readAnswer(task, taskIndex, questionIndex) {
+  const inputId = `answer-${taskIndex}-${questionIndex}`;
+
+  if (task.type === "choice") {
+    const selected = document.querySelector(
+      `input[name="${inputId}"]:checked`
+    );
+    return selected ? selected.value : "";
+  }
+
+  return document.getElementById(inputId).value.trim();
+}
+
+function isCorrectAnswer(task, question, answer) {
+  if (task.type === "heading") {
+    return Number(answer) === question.answer;
+  }
+
+  const validAnswers = [question.answer, ...(question.accepted || [])];
+  const normalizedAnswer = normalize(answer);
+
+  return validAnswers.some(
+    valid => normalize(String(valid)) === normalizedAnswer
+  );
+}
+
+function correctAnswerText(task, question) {
+  if (task.type === "heading") {
+    return `${question.answer}. ${headings[question.answer - 1]}`;
+  }
+
+  return String(question.answer);
+}
+
+function disableQuestion(task, taskIndex, questionIndex) {
+  const box = document.getElementById(
+    `question-${taskIndex}-${questionIndex}`
+  );
+
+  box.querySelectorAll("input, select").forEach(control => {
+    control.disabled = true;
+  });
+}
+
+function showFeedback(task, taskIndex, question, questionIndex, correct) {
+  const box = document.getElementById(
+    `question-${taskIndex}-${questionIndex}`
+  );
+  const feedback = document.getElementById(
+    `feedback-${taskIndex}-${questionIndex}`
+  );
+
+  box.classList.add(correct ? "correct" : "incorrect");
+  feedback.classList.add(correct ? "good" : "bad");
+  feedback.hidden = false;
+
+  feedback.appendChild(
+    element("p", "", correct ? "Верно!" : "Неверно.")
+  );
+
+  feedback.appendChild(
+    element(
+      "p",
+      "",
+      `Правильный ответ: ${correctAnswerText(task, question)}`
+    )
+  );
+
+  feedback.appendChild(
+    element("p", "", question.explanation)
+  );
+}
+
+function submitTask(taskIndex) {
+  const task = tasks[taskIndex];
+  const taskState = state[taskIndex];
+  const message = document.getElementById(`message-${taskIndex}`);
+
+  if (taskState.submitted) return;
+
+  const answers = task.questions.map((question, index) =>
+    readAnswer(task, taskIndex, index)
+  );
+
+  const emptyIndex = answers.findIndex(answer => answer === "");
+
+  if (emptyIndex !== -1) {
+    message.textContent =
+      `Ответьте на все вопросы. Не заполнен вопрос ${emptyIndex + 1}.`;
+
+    document
+      .getElementById(`question-${taskIndex}-${emptyIndex}`)
+      .scrollIntoView({ behavior: "smooth", block: "center" });
+
+    return;
+  }
+
+  if (task.type === "heading") {
+    const used = new Set();
+
+    for (let i = 0; i < answers.length; i++) {
+      if (used.has(answers[i])) {
+        message.textContent =
+          `Заголовок ${answers[i]} выбран более одного раза. ` +
+          "Используйте каждый заголовок только один раз.";
+
+        document
+          .getElementById(`question-${taskIndex}-${i}`)
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+
+        return;
+      }
+
+      used.add(answers[i]);
+    }
+  }
+
+  const confirmed = window.confirm(
+    "Проверить задание? После проверки изменить ответы будет нельзя."
+  );
+
+  if (!confirmed) return;
+
+  message.textContent = "";
+  taskState.answers = answers;
+
+  task.questions.forEach((question, questionIndex) => {
+    const correct = isCorrectAnswer(
+      task,
+      question,
+      answers[questionIndex]
+    );
+
+    taskState.correct.push(correct);
+
+    if (correct) {
+      taskState.score++;
+    }
+
+    disableQuestion(task, taskIndex, questionIndex);
+    showFeedback(task, taskIndex, question, questionIndex, correct);
+  });
+
+  taskState.submitted = true;
+
+  document.getElementById(`submit-${taskIndex}`).disabled = true;
+  document.getElementById(`next-${taskIndex}`).disabled = false;
+
+  const scoreBox = document.getElementById(`score-${taskIndex}`);
+  scoreBox.hidden = false;
+  scoreBox.textContent =
+    `Результат задания: ${taskState.score} из ${task.questions.length}. ` +
+    "Ответы сохранены и заблокированы.";
+
+  updateProgress();
+
+  scoreBox.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function updateProgress() {
+  const submittedCount = state.filter(item => item.submitted).length;
+  const score = state.reduce((sum, item) => sum + item.score, 0);
+
+  document.getElementById("progress-text").textContent =
+    `Проверено заданий: ${submittedCount} из ${tasks.length}`;
+
+  document.getElementById("score-progress").textContent =
+    `Набрано баллов: ${score}`;
+
+  document.getElementById("progress-fill").style.width =
+    `${(submittedCount / tasks.length) * 100}%`;
+
+  document.getElementById("progress-bar").setAttribute(
+    "aria-valuenow",
+    String(submittedCount)
+  );
+}
+
+function showSlide(index) {
+  resultsPanel.hidden = true;
+
+  tasks.forEach((task, i) => {
+    document.getElementById(`slide-${i}`).hidden = i !== index;
+  });
+
+  currentSlide = index;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function collectReviewTopics() {
+  const topicCounts = new Map();
+
+  tasks.forEach((task, taskIndex) => {
+    const taskState = state[taskIndex];
+
+    task.questions.forEach((question, questionIndex) => {
+      if (!taskState.correct[questionIndex]) {
+        question.topics.forEach(topic => {
+          topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+        });
+      }
+    });
+  });
+
+  return [...topicCounts.entries()]
+    .sort((a, b) => b[1] - a[1]);
+}
+
+function showResults() {
+  if (!state.every(item => item.submitted)) {
+    window.alert("Сначала проверьте все четыре задания.");
+    return;
+  }
+
+  tasks.forEach((task, index) => {
+    document.getElementById(`slide-${index}`).hidden = true;
+  });
+
+  resultsContent.replaceChildren();
+
+  const total = state.reduce((sum, item) => sum + item.score, 0);
+  const maximum = tasks.reduce(
+    (sum, task) => sum + task.questions.length,
+    0
+  );
+  const percentage = Math.round((total / maximum) * 100);
+
+  const summary = element("div", "result-summary");
+  summary.appendChild(
+    element("h3", "", `Общий результат: ${total} из ${maximum}`)
+  );
+  summary.appendChild(
+    element("p", "", `Верных ответов: ${percentage}%.`)
+  );
+  summary.appendChild(
+    element(
+      "p",
+      "small",
+      "Это результат тренажёра, а не официальный перевод баллов ЕГЭ."
+    )
+  );
+  resultsContent.appendChild(summary);
+
+  resultsContent.appendChild(
+    element("h3", "", "Результаты по заданиям")
+  );
+
+  const list = element("ol", "result-list");
+
+  tasks.forEach((task, index) => {
+    list.appendChild(
+      element(
+        "li",
+        "",
+        `${task.title}: ${state[index].score} из ${task.questions.length}`
+      )
+    );
+  });
+
+  resultsContent.appendChild(list);
+
+  resultsContent.appendChild(
+    element("h3", "", "Что повторить")
+  );
+
+  const topicCounts = collectReviewTopics();
+
+  if (topicCounts.length === 0) {
+    resultsContent.appendChild(
+      element(
+        "p",
+        "",
+        "Отлично! Ошибок нет. Для закрепления повторите слова и правила " +
+        "из объяснений и попробуйте составить с ними собственные предложения."
+      )
+    );
+  } else {
+    resultsContent.appendChild(
+      element(
+        "p",
+        "small",
+        "Список составлен по ошибкам. Темы расположены по числу связанных " +
+        "с ними неверных ответов. Один вопрос может относиться к нескольким темам."
+      )
+    );
+
+    topicCounts.forEach(([key, count]) => {
+      const topic = reviewTopics[key];
+      if (!topic) return;
+
+      const card = element("div", "review-card");
+      card.appendChild(element("h4", "", topic.title));
+      card.appendChild(
+        element(
+          "p",
+          "small",
+          `Связанных неверных ответов: ${count}`
+        )
+      );
+      card.appendChild(element("p", "", topic.material));
+      resultsContent.appendChild(card);
+    });
+  }
+
+  resultsContent.appendChild(
+    element(
+      "p",
+      "small",
+      "Вернитесь к заданиям, чтобы ещё раз увидеть выбранные и правильные ответы."
+    )
+  );
+
+  resultsPanel.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("back-to-last").addEventListener("click", () => {
+  showSlide(tasks.length - 1);
+});
+
+document.getElementById("restart").addEventListener("click", () => {
+  const confirmed = window.confirm(
+    "Начать заново? Все текущие ответы и результаты будут удалены."
+  );
+
+  if (confirmed) {
+    window.location.reload();
+  }
+});
+
+buildSlides();
+updateProgress();
+</script>
+
+</body>
+</html>
