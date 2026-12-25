@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тест: Формирование грамматических навыков</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 15px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .slide { display: none; animation: fadeIn 0.4s ease-out; }
+        .slide.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 { color: #667eea; margin-bottom: 10px; font-size: 24px; }
+        h2 { color: #333; margin-bottom: 15px; font-size: 20px; }
+        .subtitle { color: #666; margin-bottom: 25px; font-size: 15px; line-height: 1.4; }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px; /* 16px предотвращает авто-зум на iOS */
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+        
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .question-text { font-weight: 600; margin-bottom: 12px; color: #333; line-height: 1.4; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        
+        .option {
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+        
+        .option:active { transform: scale(0.98); }
+        .option.selected { border-color: #667eea; background: #eef2ff; }
+        .option.correct { border-color: #4caf50; background: #e8f5e9; color: #2e7d32; }
+        .option.incorrect { border-color: #f44336; background: #ffebee; color: #c62828; }
+        .option.correct-answer { border-color: #4caf50; background: #e8f5e9; font-weight: 600; }
+        
+        .sequence-item {
+            background: white;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sequence-item select { width: 70px; margin-bottom: 0; padding: 10px; text-align: center; }
+        .sequence-item span { font-size: 15px; line-height: 1.3; }
+        .sequence-item.correct { border-color: #4caf50; background: #e8f5e9; }
+        .sequence-item.incorrect { border-color: #f44336; background: #ffebee; }
+        
+        .classification-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        .classification-table th { background: #667eea; color: white; padding: 12px 8px; text-align: left; }
+        .classification-table td { padding: 12px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .classification-table tr:nth-child(even) { background: #fafafa; }
+        .classification-table select { padding: 10px; margin-bottom: 0; font-size: 14px; }
+        .classification-table tr.correct { background: #e8f5e9 !important; }
+        .classification-table tr.incorrect { background: #ffebee !important; }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        button:active { transform: scale(0.98); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .feedback.correct { background: #e8f5e9; color: #2e7d32; border: 2px solid #4caf50; }
+        .feedback.incorrect { background: #ffebee; color: #c62828; border: 2px solid #f44336; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+        
+        .results { text-align: center; }
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 25px auto;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .score-number { font-size: 42px; font-weight: bold; }
+        .score-label { font-size: 16px; margin-top: 5px; opacity: 0.9; }
+        
+        .problems-list {
+            text-align: left;
+            background: #fff8e1;
+            border: 2px solid #ffd54f;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .problems-list h3 { color: #f57f17; margin-bottom: 12px; font-size: 18px; }
+        .problems-list ul { list-style: none; }
+        .problems-list li { padding: 8px 0; color: #e65100; border-bottom: 1px solid #ffe082; font-size: 15px; }
+        .problems-list li:last-child { border-bottom: none; }
+        
+        .no-problems { background: #e8f5e9; border-color: #81c784; }
+        .no-problems h3 { color: #2e7d32; }
+        .no-problems li { color: #2e7d32; border-color: #a5d6a7; }
+
+        /* Мобильные оптимизации */
+        @media (max-width: 600px) {
+            body { padding: 10px; align-items: flex-start; }
+            .container { padding: 20px 16px; margin-top: 10px; border-radius: 12px; }
+            h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+            .question { padding: 14px; }
+            .sequence-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .sequence-item select { width: 100%; }
+            .classification-table th, .classification-table td { padding: 10px 6px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        
+        <!-- Slide 0: Name Input -->
+        <div class="slide active" id="slide0">
+            <h1>📚 Тест по методике</h1>
+            <h2>Формирование грамматических навыков (англ. и кит. языки)</h2>
+            <p class="subtitle">Время: 30 мин | Макс. балл: 25<br>Тест адаптирован для мобильных устройств.</p>
+            <input type="text" id="studentName" placeholder="Ваше имя и фамилия" autocomplete="name">
+            <button onclick="startTest()">Начать тест</button>
+        </div>
+        
+        <!-- Slide 1: Multiple Choice -->
+        <div class="slide" id="slide1">
+            <h2>Задание 1. Множественный выбор (4 балла)</h2>
+            <div id="questions1"></div>
+            <button onclick="checkSlide1()">Проверить ответы</button>
+            <div id="feedback1"></div>
+        </div>
+        
+        <!-- Slide 2: Fill in the blanks -->
+        <div class="slide" id="slide2">
+            <h2>Задание 2. Заполнение пропусков (4 балла)</h2>
+            <div class="question">
+                <p style="line-height: 1.6; margin-bottom: 15px;">
+                    Процесс формирования навыка проходит три этапа: <br>
+                    1. <input type="text" id="blank1" placeholder="термин"> (ознакомление с образцом),<br>
+                    2. <input type="text" id="blank2" placeholder="термин"> (подстановочные упражнения) и<br>
+                    3. <input type="text" id="blank3" placeholder="термин"> (использование в речи).<br><br>
+                    Механизм перехода от внешних действий к внутренним называется <input type="text" id="blank4" placeholder="термин">.
+                </p>
+            </div>
+            <button onclick="checkSlide2()">Проверить ответы</button>
+            <div id="feedback2"></div>
+        </div>
+        
+        <!-- Slide 3: Sequence -->
+        <div class="slide" id="slide3">
+            <h2>Задание 3. Последовательность (4 балла)</h2>
+            <p style="margin-bottom: 15px; font-size: 15px; color: #555;">Расставьте этапы в логическом порядке (от 1 до 4):</p>
+            <div id="sequenceItems"></div>
+            <button onclick="checkSlide3()">Проверить ответы</button>
+            <div id="feedback3"></div>
+        </div>
+        
+        <!-- Slide 4: Classification -->
+        <div class="slide" id="slide4">
+            <h2>Задание 4. Классификация (5 баллов)</h2>
+            <p style="margin-bottom: 15px; font-size: 14px; color: #555;">О - Ориентировочный, Т - Тренировочный, Р - Речевой:</p>
+            <div style="overflow-x: auto;">
+                <table class="classification-table" id="classificationTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%">№</th>
+                            <th style="width: 65%">Описание</th>
+                            <th style="width: 25%">Этап</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classificationBody"></tbody>
+                </table>
+            </div>
+            <button onclick="checkSlide4()">Проверить ответы</button>
+            <div id="feedback4"></div>
+        </div>
+        
+        <!-- Slide 5: Results -->
+        <div class="slide" id="slide5">
+            <div class="results">
+                <h1>🎉 Тест завершен!</h1>
+                <h2 id="studentNameResult"></h2>
+                <div class="score-circle">
+                    <div class="score-number" id="finalScore">0</div>
+                    <div class="score-label">из 25 баллов</div>
+                </div>
+                <div id="problemsList"></div>
+                <button onclick="location.reload()" style="margin-top: 30px;">Пройти тест заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentName = '';
+        let scores = { slide1: 0, slide2: 0, slide3: 0, slide4: 0 };
+        let problems = [];
+        
+        const questions1Data = [
+            { q: "Какой подход предполагает движение «от примеров к самостоятельному формулированию правила»?", options: ["Дедуктивный", "Индуктивный", "Трансляционный"], correct: 1, topic: "Подходы к предъявлению грамматики" },
+            { q: "Главный критерий сформированности продуктивного грамматического навыка?", options: ["Узнавание формы в тексте", "Автоматическое использование структуры в собственной речи", "Знание металингвистического названия"], correct: 1, topic: "Критерии сформированности навыка" },
+            { q: "Какое требование к наглядности нарушено, если таблица содержит 5 цветов, 3 шрифта и не выделены ключевые элементы?", options: ["Принцип научности", "Принцип лаконичности и структурности", "Принцип проблемности"], correct: 1, topic: "Требования к наглядности" },
+            { q: "Наибольшая типологическая трудность китайского языка для русскоязычных учащихся?", options: ["Система падежных окончаний", "Отсутствие флексий и опора на порядок слов и служебные слова", "Свободный порядок слов"], correct: 1, topic: "Типологические особенности языков" }
+        ];
+        
+        const blanks2Data = [
+            { id: "blank1", answer: "ориентировочный", topic: "Этапы формирования навыка" },
+            { id: "blank2", answer: "тренировочный", topic: "Этапы формирования навыка" },
+            { id: "blank3", answer: "продуктивный", topic: "Этапы формирования навыка" },
+            { id: "blank4", answer: "интериоризация", topic: "Психолингвистические механизмы" }
+        ];
+        
+        const sequence3Data = [
+            { text: "Трансформационные упражнения (замена утвердительного на отрицательное/вопросительное).", correct: 3, topic: "Последовательность этапов" },
+            { text: "Создание коммуникативной ситуации для решения речевой задачи (ролевая игра, опрос).", correct: 4, topic: "Последовательность этапов" },
+            { text: "Предъявление образца в естественном контексте и привлечение внимания к форме.", correct: 1, topic: "Последовательность этапов" },
+            { text: "Подстановочные упражнения с опорой на наглядную схему или таблицу.", correct: 2, topic: "Последовательность этапов" }
+        ];
+        
+        const classification4Data = [
+            { text: "Чтение диалога, подчеркивание структуры, ответы на наводящие вопросы.", correct: "О", topic: "Ориентировочный этап" },
+            { text: "Преобразование утвердительных предложений с артиклями в отрицательные по алгоритму.", correct: "Т", topic: "Тренировочный этап" },
+            { text: "Ролевая игра «На рынке» со счетными словами и структурой «Я хочу купить...».", correct: "Р", topic: "Речевой этап" },
+            { text: "Подстановка пропущенных местоимений с опорой на цветовую схему.", correct: "Т", topic: "Тренировочный этап" },
+            { text: "Сравнение картинок и самостоятельное формулирование правила частицы 了.", correct: "О", topic: "Ориентировочный этап" },
+            { text: "Опрос «Find someone who...» с вопросами в Present Perfect.", correct: "Р", topic: "Речевой этап" },
+            { text: "Трансформация прямой речи в косвенную по заданному образцу.", correct: "Т", topic: "Тренировочный этап" },
+            { text: "Анализ формулы порядка слов и выписывание примеров из текста.", correct: "О", topic: "Ориентировочный этап" },
+            { text: "Описание отличий двух картинок с самостоятельным выбором конструкций.", correct: "Р", topic: "Речевой этап" },
+            { text: "Соединение частей фраз для создания верных предложений с конструкцией 在.", correct: "Т", topic: "Тренировочный этап" }
+        ];
+        
+        function startTest() {
+            studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) { alert('Пожалуйста, введите ваше имя'); return; }
+            nextSlide();
+            renderSlide1(); renderSlide3(); renderSlide4();
+        }
+        
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            const currentSlide = document.querySelector('.slide.active');
+            const currentIndex = Array.from(slides).indexOf(currentSlide);
+            if (currentIndex < slides.length - 1) {
+                currentSlide.classList.remove('active');
+                slides[currentIndex + 1].classList.add('active');
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        function updateProgress() {
+            const slides = document.querySelectorAll('.slide');
+            const currentSlide = document.querySelector('.slide.active');
+            const currentIndex = Array.from(slides).indexOf(currentSlide);
+            document.getElementById('progressFill').style.width = ((currentIndex / (slides.length - 1)) * 100) + '%';
+        }
+        
+        function renderSlide1() {
+            document.getElementById('questions1').innerHTML = questions1Data.map((q, i) => `
+                <div class="question">
+                    <div class="question-text">${i + 1}. ${q.q}</div>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `<div class="option" data-q="${i}" data-opt="${j}" onclick="selectOption(this)">${opt}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function selectOption(el) {
+            document.querySelectorAll(`.option[data-q="${el.dataset.q}"]`).forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+        
+        function checkSlide1() {
+            let score = 0;
+            questions1Data.forEach((q, i) => {
+                const selected = document.querySelector(`.option[data-q="${i}"].selected`);
+                document.querySelectorAll(`.option[data-q="${i}"]`).forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                    if (parseInt(opt.dataset.opt) === q.correct) opt.classList.add('correct-answer');
+                    if (selected && parseInt(selected.dataset.opt) === parseInt(opt.dataset.opt)) {
+                        opt.classList.add(parseInt(opt.dataset.opt) === q.correct ? 'correct' : 'incorrect');
+                    }
+                });
+                if (selected && parseInt(selected.dataset.opt) === q.correct) score++;
+                else problems.push(q.topic);
+            });
+            scores.slide1 = score;
+            document.getElementById('feedback1').innerHTML = `<div class="feedback ${score >= 3 ? 'correct' : 'incorrect'}">Результат: ${score}/4 баллов</div>`;
+            setTimeout(nextSlide, 1500);
+        }
+        
+        function checkSlide2() {
+            let score = 0;
+            blanks2Data.forEach(blank => {
+                const input = document.getElementById(blank.id);
+                input.disabled = true;
+                if (input.value.trim().toLowerCase() === blank.answer.toLowerCase()) {
+                    input.classList.add('correct'); score++;
+                } else {
+                    input.classList.add('incorrect'); problems.push(blank.topic);
+                }
+            });
+            scores.slide2 = score;
+            document.getElementById('feedback2').innerHTML = `<div class="feedback ${score >= 3 ? 'correct' : 'incorrect'}">Результат: ${score}/4 баллов</div>`;
+            setTimeout(nextSlide, 1500);
+        }
+        
+        function renderSlide3() {
+            document.getElementById('sequenceItems').innerHTML = sequence3Data.map((item, i) => `
+                <div class="sequence-item" id="seq${i}">
+                    <select id="seqSelect${i}"><option value="">?</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+                    <span>${item.text}</span>
+                </div>
+            `).join('');
+        }
+        
+        function checkSlide3() {
+            let score = 0;
+            sequence3Data.forEach((item, i) => {
+                const select = document.getElementById(`seqSelect${i}`);
+                select.disabled = true;
+                if (parseInt(select.value) === item.correct) {
+                    document.getElementById(`seq${i}`).classList.add('correct'); score++;
+                } else {
+                    document.getElementById(`seq${i}`).classList.add('incorrect'); problems.push(item.topic);
+                }
+            });
+            scores.slide3 = score;
+            document.getElementById('feedback3').innerHTML = `<div class="feedback ${score >= 3 ? 'correct' : 'incorrect'}">Результат: ${score}/4 баллов</div>`;
+            setTimeout(nextSlide, 1500);
+        }
+        
+        function renderSlide4() {
+            document.getElementById('classificationBody').innerHTML = classification4Data.map((item, i) => `
+                <tr id="classRow${i}">
+                    <td style="text-align:center; font-weight:bold;">${i + 1}</td>
+                    <td>${item.text}</td>
+                    <td><select id="classSelect${i}"><option value="">?</option><option value="О">О</option><option value="Т">Т</option><option value="Р">Р</option></select></td>
+                </tr>
+            `).join('');
+        }
+        
+        function checkSlide4() {
+            let score = 0;
+            classification4Data.forEach((item, i) => {
+                const select = document.getElementById(`classSelect${i}`);
+                select.disabled = true;
+                if (select.value === item.correct) {
+                    document.getElementById(`classRow${i}`).classList.add('correct'); score += 0.5;
+                } else {
+                    document.getElementById(`classRow${i}`).classList.add('incorrect'); problems.push(item.topic);
+                }
+            });
+            scores.slide4 = score;
+            document.getElementById('feedback4').innerHTML = `<div class="feedback ${score >= 4 ? 'correct' : 'incorrect'}">Результат: ${score}/5 баллов</div>`;
+            setTimeout(showResults, 1500);
+        }
+        
+        function showResults() {
+            nextSlide();
+            const totalScore = scores.slide1 + scores.slide2 + scores.slide3 + scores.slide4;
+            document.getElementById('studentNameResult').textContent = studentName;
+            document.getElementById('finalScore').textContent = totalScore;
+            
+            const uniqueProblems = [...new Set(problems)];
+            const problemsList = document.getElementById('problemsList');
+            
+            if (uniqueProblems.length === 0) {
+                problemsList.innerHTML = `<div class="problems-list no-problems"><h3>🎉 Отличная работа!</h3><p>Вы успешно справились со всеми заданиями. Проблемных тем не выявлено.</p></div>`;
+            } else {
+                problemsList.innerHTML = `<div class="problems-list"><h3>📋 Темы для повторения:</h3><ul>${uniqueProblems.map(p => `<li>• ${p}</li>`).join('')}</ul></div>`;
+            }
+        }
+        updateProgress();
+    </script>
+</body>
+</html>
